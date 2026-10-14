@@ -29,7 +29,8 @@ vim.lsp.config("lua_ls", {
 
 vim.lsp.enable({
     "lua_ls",
-    "nil_ls",
+    -- "nil_ls",
+    "nixd",
     "pyright",
     "clangd",
     "tinymist",
