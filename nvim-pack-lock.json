@@ -9,6 +9,10 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "'v1.10.2'"
     },
+    "conform.nvim": {
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
+      "src": "https://github.com/stevearc/conform.nvim"
+    },
     "deadcolumn.nvim": {
       "rev": "92c86f10bfba2717ca2280e2e759b047135d5288",
       "src": "https://github.com/Bekaboo/deadcolumn.nvim"
