@@ -1,5 +1,7 @@
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = "Go to definition" })
-vim.keymap.set('n', '<leader>f', vim.lsp.buf.format, { desc = "Format local buffer" })
+vim.keymap.set("n", "<leader>f", function()
+    require("conform").format()
+end, { desc = "Format buffer" })
 vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { desc = "Show line diagnostics" })
 
 vim.diagnostic.config({
@@ -27,7 +29,12 @@ vim.lsp.config("lua_ls", {
     }
 })
 
+vim.lsp.config("asm_lsp", {
+    filetypes = { "asm", "nasm", "vmasm" },
+})
+
 vim.lsp.enable({
+    "asm_lsp",
     "lua_ls",
     -- "nil_ls",
     "nixd",

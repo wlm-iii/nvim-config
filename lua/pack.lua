@@ -12,6 +12,7 @@ vim.pack.add({
     { src = "https://github.com/folke/todo-comments.nvim" },
     { src = "https://github.com/Bekaboo/deadcolumn.nvim" },
     { src = "https://github.com/seandewar/actually-doom.nvim" },
+    { src = "https://github.com/stevearc/conform.nvim" },
 })
 
 --- mini icons ---
@@ -285,3 +286,19 @@ vim.keymap.set('n', '<leader>/t', '<cmd>:TodoTelescope<CR>', { desc = 'Find Todo
 
 --- actually-doom ---
 require("actually-doom").setup()
+
+--- conform ---
+require("conform").setup({
+    default_format_opts = { lsp_format = "fallback" },
+    formatters_by_ft = {
+        python = { "black" },
+        nasm = { "nasmfmt" },
+    },
+    formatters = {
+        nasmfmt = {
+            command = "nasmfmt",
+            args = { "-ii", "4", "-" },
+            stdin = true,
+        },
+    },
+})
